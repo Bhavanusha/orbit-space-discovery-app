@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Screen } from '../../components/Screen';
 import { login } from '../../features/auth/authApi';
+import { SESSION_STORAGE_KEY } from '../../features/auth/sessionStorage';
 import { signedIn } from '../../store/slices';
 import { useAppDispatch } from '../../store/hooks';
 import { colors, radius, spacing } from '../../theme/tokens';
@@ -23,7 +24,7 @@ export default function LoginScreen() {
     setBusy(true);
     try {
       const session = await login(username.trim(), password);
-      await SecureStore.setItemAsync('orbit:session', JSON.stringify(session));
+      await SecureStore.setItemAsync(SESSION_STORAGE_KEY, JSON.stringify(session));
       dispatch(signedIn(session));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in right now.');

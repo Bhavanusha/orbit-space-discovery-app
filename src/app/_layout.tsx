@@ -9,6 +9,7 @@ import { Provider } from 'react-redux';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { OfflineBanner } from '../components/OfflineBanner';
 import type { AuthSession } from '../features/auth/authApi';
+import { SESSION_STORAGE_KEY } from '../features/auth/sessionStorage';
 import { discoveryApi } from '../features/discovery/discoveryApi';
 import type { DiscoveryItem } from '../features/discovery/types';
 import { connectionChanged, hydrateFavourites, hydrateOffline, sessionHydrated } from '../store/slices';
@@ -32,7 +33,7 @@ function RootNavigator() {
       let savedSession: AuthSession | null = null;
       try {
         const [favouritesRaw, offlineRaw, sessionRaw] = await Promise.all([
-          AsyncStorage.getItem('orbit:favourites'), AsyncStorage.getItem('orbit:offline'), SecureStore.getItemAsync('orbit:session'),
+          AsyncStorage.getItem('orbit:favourites'), AsyncStorage.getItem('orbit:offline'), SecureStore.getItemAsync(SESSION_STORAGE_KEY),
         ]);
         if (favouritesRaw) favouriteItems = JSON.parse(favouritesRaw) as DiscoveryItem[];
         if (offlineRaw) offlineData = JSON.parse(offlineRaw) as typeof offlineData;

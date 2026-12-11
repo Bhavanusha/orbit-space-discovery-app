@@ -7,6 +7,7 @@ import { DiscoveryCard } from '../../components/DiscoveryCard';
 import { Screen } from '../../components/Screen';
 import { EmptyState, ErrorState, LoadingState } from '../../components/States';
 import { useGetApodQuery, useGetNewsQuery } from '../../features/discovery/discoveryApi';
+import { SESSION_STORAGE_KEY } from '../../features/auth/sessionStorage';
 import type { DiscoveryItem } from '../../features/discovery/types';
 import { cacheApod, cacheNews, signedOut, toggleFavourite } from '../../store/slices';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
@@ -31,7 +32,7 @@ export default function HomeScreen() {
   useEffect(() => { if (apodQuery.data) dispatch(cacheApod(apodQuery.data)); }, [dispatch, apodQuery.data]);
 
   async function logout() {
-    await SecureStore.deleteItemAsync('orbit:session').catch(() => undefined);
+    await SecureStore.deleteItemAsync(SESSION_STORAGE_KEY).catch(() => undefined);
     dispatch(signedOut());
   }
   function openItem(item: DiscoveryItem) {
