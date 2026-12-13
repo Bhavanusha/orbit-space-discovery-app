@@ -71,20 +71,6 @@ __tests__/              Mapping and reducer tests
 
 ## Tests
 
-`__tests__/discovery.test.ts` covers API mapping (news and APOD video handling) and favourite add/remove behavior. The assignment asks for at least three meaningful tests; these are three independent test cases.
+`__tests__/discovery.test.ts` covers API mapping (news and APOD video handling) and favourite add/remove behavior. 
 
-## Screenshots to add for submission
 
-Capture these screens from the running app and save them under `screenshots/` before publishing the assignment repository:
-
-| File | Screen |
-| --- | --- |
-| `screenshots/login.png` | Login |
-| `screenshots/home.png` | Home feed |
-| `screenshots/details.png` | Discovery details |
-| `screenshots/favourites.png` | Favourites |
-| `screenshots/offline.png` | Offline banner and cached content |
-
-## Assignment demo video
-
-Record a narrated 3-minute demo: about 1 minute for login, Home, Details, favourite persistence, and offline/reconnect behavior; about 2 minutes for the route structure, RTK Query/store, API mapping, SecureStore/AsyncStorage, and tests. Explain the implementation in your own words.
